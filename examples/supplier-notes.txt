@@ -1,0 +1,7 @@
+SKU: PACK-001
+Name: Everyday backpack
+Name_fr: Sac à dos quotidien
+Color: black
+Material: nylon
+Material_fr: nylon
+Dimensions: 40 x 28 x 15 cm

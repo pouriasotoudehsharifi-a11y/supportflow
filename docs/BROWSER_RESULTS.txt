@@ -1,0 +1,1 @@
+PASS: browser support review/delivery, knowledge/status updates, image analysis/conflict review, bilingual copy editing, catalogue delivery, JSON download, persistence, customer isolation, desktop/mobile widths and zero JavaScript errors.

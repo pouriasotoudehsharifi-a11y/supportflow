@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SupportFlow & ShelfSync</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body data-project="both">
+    <header>
+      <div>
+        <span class="eyebrow">POURIA SOTOUDEH / AI INTEGRATION</span>
+        <h1 id="app-name">SupportFlow & ShelfSync</h1>
+        <p id="app-intro">
+          Connect evidence, review decisions, and deliver useful work.
+        </p>
+      </div>
+      <span class="pill" id="mode">Starting…</span>
+    </header>
+    <div class="toolbar">
+      <label for="key">Customer access token</label
+      ><input
+        id="key"
+        type="password"
+        value="demo-acme"
+        autocomplete="off"
+      /><button id="refresh" class="secondary">Reload workspace</button
+      ><span id="readiness" class="muted"></span>
+    </div>
+    <main>
+      <section id="support-panel" class="panel">
+        <span class="eyebrow">SUPPORTFLOW</span>
+        <h2>Prepare a support response</h2>
+        <label for="ticket">Customer request</label
+        ><textarea id="ticket">
+Depuis ce matin, le VPN ne fonctionne plus pour notre équipe.</textarea>
+        <div class="fields">
+          <div>
+            <label for="language">Reply language</label
+            ><select id="language">
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div>
+            <label for="supportlive">Drafting engine</label
+            ><select id="supportlive">
+              <option value="local">Local evidence-based template</option>
+              <option value="live">Live LLM API</option>
+            </select>
+          </div>
+        </div>
+        <button id="support">Prepare response</button>
+        <p class="hint">
+          Only this customer's current runbooks and status are used. Review
+          every reply before creating a ticket.
+        </p>
+      </section>
+      <section id="shelf-panel" class="panel">
+        <span class="eyebrow">SHELFSYNC</span>
+        <h2>Prepare a product listing</h2>
+        <label for="notes">Supplier facts (one product)</label
+        ><textarea id="notes">
+SKU: PACK-001
+Name: Everyday backpack
+Name_fr: Sac à dos quotidien
+Color: black
+Material: nylon
+Material_fr: nylon
+Dimensions: 40 × 28 × 15 cm</textarea
+        ><label for="photos">Product photos (JPEG, PNG or WebP, up to 6)</label
+        ><input
+          id="photos"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          multiple
+        /><button id="sample-photo" class="secondary">
+          Use blue sample image
+        </button>
+        <div id="photo-label" class="hint"></div>
+        <div class="fields">
+          <div>
+            <label for="vision-engine">Photo analysis</label
+            ><select id="vision-engine">
+              <option value="local">Local colour estimate</option>
+              <option value="live">Live vision LLM</option>
+            </select>
+          </div>
+          <div>
+            <label for="fixture">Without photos: test colour fixture</label
+            ><select id="fixture">
+              <option>blue</option>
+              <option>black</option>
+              <option>red</option>
+              <option>green</option>
+            </select>
+          </div>
+        </div>
+        <button id="shelf">Inspect product</button>
+        <p class="hint">
+          Local analysis estimates visible colour; it cannot identify material
+          or dimensions. Those facts need supplier evidence and review.
+        </p>
+      </section>
+    </main>
+    <section class="panel review">
+      <div class="section-head">
+        <h2>Review & delivery</h2>
+        <span id="proposal-state" class="pill">No selection</span>
+      </div>
+      <div id="message" role="status" aria-live="polite">
+        Prepare a response or a product listing to begin.
+      </div>
+      <div id="result"></div>
+      <div id="support-editor" hidden>
+        <label for="reply">Editable customer reply</label
+        ><textarea id="reply"></textarea
+        ><label for="support-reason">Reason for the edit</label
+        ><input
+          id="support-reason"
+          placeholder="What did you verify or correct?"
+        /><button id="support-review">Save reply correction</button>
+      </div>
+      <div id="editor" hidden>
+        <h3>Confirm product facts</h3>
+        <div class="fields" id="fact-fields"></div>
+        <label for="reason">Review explanation</label
+        ><input
+          id="reason"
+          placeholder="Explain the sources or physical sample you checked"
+        /><label for="copylive">Copy generation</label
+        ><select id="copylive">
+          <option value="local">Local bilingual template</option>
+          <option value="live">Live LLM API</option></select
+        ><button id="review">Save facts & generate copy</button>
+      </div>
+      <div id="copy-editor" hidden>
+        <h3>Edit the final listing copy</h3>
+        <div class="fields">
+          <div>
+            <label for="copy-title_en">English title</label
+            ><input id="copy-title_en" /><label for="copy-description_en"
+              >English description</label
+            ><textarea id="copy-description_en"></textarea>
+          </div>
+          <div>
+            <label for="copy-title_fr">French title</label
+            ><input id="copy-title_fr" /><label for="copy-description_fr"
+              >French description</label
+            ><textarea id="copy-description_fr"></textarea>
+          </div>
+        </div>
+        <label for="copy-reason">Reason for copy changes</label
+        ><input
+          id="copy-reason"
+          placeholder="What wording did you change and why?"
+        /><button id="save-copy">Save copy correction</button>
+      </div>
+      <div class="actions">
+        <button id="approve" disabled>Approve reviewed proposal</button
+        ><button id="send" disabled>Create approved record</button>
+      </div>
+      <p class="hint">
+        Editing a reply, facts or copy clears approval. In demo mode, delivery
+        creates a persistent record in the local service desk or catalogue.
+      </p>
+      <div id="reconcile-panel" hidden>
+        <h3>Resolve an uncertain delivery</h3>
+        <p>
+          Check the external system for this proposal's operation marker first.
+          Do not resend blindly.
+        </p>
+        <label for="remote-id">Verified external record ID</label
+        ><input id="remote-id" /><button id="reconcile">
+          Record verified delivery
+        </button>
+      </div>
+      <label for="history">Saved proposals</label
+      ><select id="history">
+        <option value="">Choose a proposal</option>
+      </select>
+      <details>
+        <summary>Proposal JSON and audit events</summary>
+        <pre id="raw"></pre>
+        <pre id="audit"></pre>
+      </details>
+    </section>
+    <section class="panel" id="knowledge-panel">
+      <div class="section-head">
+        <h2>Knowledge & service status</h2>
+        <button id="load-knowledge" class="secondary">Load current data</button>
+      </div>
+      <div class="fields">
+        <div>
+          <h3>Save a runbook</h3>
+          <label for="book-id">Document ID</label
+          ><input id="book-id" value="vpn-current" /><label for="book-topic"
+            >Topic</label
+          ><input id="book-topic" value="vpn" /><label for="book-date"
+            >Version date</label
+          ><input id="book-date" type="date" value="2026-12-30" /><label
+            for="book-title"
+            >Title</label
+          ><input id="book-title" value="VPN support procedure" /><label
+            for="book-text"
+            >Document text</label
+          ><textarea id="book-text">
+Check service status before troubleshooting. During an outage, escalate to the network team. Never request a password.</textarea
+          ><label for="book-file">Import a UTF-8 text or Markdown file</label
+          ><input
+            id="book-file"
+            type="file"
+            accept=".txt,.md,text/plain,text/markdown"
+          /><button id="save-book">Save document</button>
+        </div>
+        <div>
+          <h3>Update service status</h3>
+          <label for="service">Service</label
+          ><input id="service" value="vpn" /><label for="service-state"
+            >Status</label
+          ><select id="service-state">
+            <option>operational</option>
+            <option>degraded</option>
+            <option>outage</option>
+            <option>unknown</option></select
+          ><button id="save-status">Save service status</button>
+          <div id="knowledge"></div>
+        </div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="section-head">
+        <h2 id="records-title">Created records</h2>
+        <button id="load-records" class="secondary">Refresh records</button>
+      </div>
+      <div id="records"></div>
+      <button id="export-records" class="secondary">
+        Export records as JSON
+      </button>
+    </section>
+    <footer>
+      Portfolio software by Pouria Sotoudeh. Live providers require your own
+      credentials. Demo records and seeded customer documents stay local.
+    </footer>
+    <script src="/ui.js" defer></script>
+  </body>
+</html>

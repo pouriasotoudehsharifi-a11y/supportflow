@@ -1,0 +1,2 @@
+SupportFlow: extracted archive launches with its own default profile, serves all assets, completes review/approval/delivery and persists the record. No companion folder or API credentials required.
+ShelfSync: extracted archive launches with its own default profile, serves all assets, completes review/approval/delivery and persists the record. No companion folder or API credentials required.

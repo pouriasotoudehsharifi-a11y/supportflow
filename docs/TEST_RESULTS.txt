@@ -1,0 +1,63 @@
+/tmp/integration-clean/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_actual_local_ticket_saved (test_completion.Completion.test_actual_local_ticket_saved) ... ok
+test_auth_requires_bearer_prefix (test_completion.Completion.test_auth_requires_bearer_prefix) ... ok
+test_configuration_never_exposes_secrets (test_completion.Completion.test_configuration_never_exposes_secrets) ... ok
+test_copy_edit_requires_reviewed_facts (test_completion.Completion.test_copy_edit_requires_reviewed_facts) ... ok
+test_copy_edit_resets_approval (test_completion.Completion.test_copy_edit_resets_approval) ... /workspace/scratch/00c928856f01/projects/integration-suite/portfolio/vision.py:35: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  for r, g, b, a in im.getdata():
+ok
+test_customer_cannot_retrieve_other_runbooks (test_completion.Completion.test_customer_cannot_retrieve_other_runbooks) ... ok
+test_export_is_valid_json (test_completion.Completion.test_export_is_valid_json) ... ok
+test_live_image_adapter_can_be_selected (test_completion.Completion.test_live_image_adapter_can_be_selected) ... ok
+test_live_missing_credentials_does_not_claim_delivery (test_completion.Completion.test_live_missing_credentials_does_not_claim_delivery) ... ok
+test_local_product_upsert_increases_revision (test_completion.Completion.test_local_product_upsert_increases_revision) ... ok
+test_local_records_are_customer_scoped (test_completion.Completion.test_local_records_are_customer_scoped) ... ok
+test_local_template_translates_cotton (test_completion.Completion.test_local_template_translates_cotton) ... ok
+test_no_invalid_remote_receipt_accepted (test_completion.Completion.test_no_invalid_remote_receipt_accepted) ... ok
+test_project_profiles_have_separate_interfaces (test_completion.Completion.test_project_profiles_have_separate_interfaces) ... ok
+test_real_image_analysed_without_llm (test_completion.Completion.test_real_image_analysed_without_llm) ... ok
+test_runbook_date_validated (test_completion.Completion.test_runbook_date_validated) ... ok
+test_runbook_persists_and_changes_retrieval (test_completion.Completion.test_runbook_persists_and_changes_retrieval) ... ok
+test_same_operation_cannot_duplicate_local_record (test_completion.Completion.test_same_operation_cannot_duplicate_local_record) ... ok
+test_status_changes_route (test_completion.Completion.test_status_changes_route) ... ok
+test_white_image_requires_review (test_completion.Completion.test_white_image_requires_review) ... ok
+test_french_translation_uses_resource_digests (test_shopify_extensions.ShopifyExtensions.test_french_translation_uses_resource_digests) ... ok
+test_localization_error_not_hidden (test_shopify_extensions.ShopifyExtensions.test_localization_error_not_hidden) ... ok
+test_multi_variant_not_silently_overwritten (test_shopify_extensions.ShopifyExtensions.test_multi_variant_not_silently_overwritten) ... ok
+test_single_variant_sku_assignment (test_shopify_extensions.ShopifyExtensions.test_single_variant_sku_assignment) ... ok
+test_audit_is_tenant_scoped (test_workflows.Workflows.test_audit_is_tenant_scoped) ... ok
+test_auth_required (test_workflows.Workflows.test_auth_required) ... ok
+test_browser_assets_served (test_workflows.Workflows.test_browser_assets_served) ... ok
+test_concurrent_send_single_claim (test_workflows.Workflows.test_concurrent_send_single_claim) ... ok
+test_corrected_product_has_bilingual_copy (test_workflows.Workflows.test_corrected_product_has_bilingual_copy) ... ok
+test_delivered_support_cannot_be_edited (test_workflows.Workflows.test_delivered_support_cannot_be_edited) ... ok
+test_demo_shelf_complete_flow (test_workflows.Workflows.test_demo_shelf_complete_flow) ... ok
+test_invalid_image_rejected (test_workflows.Workflows.test_invalid_image_rejected) ... ok
+test_invalid_model_json_fails_closed (test_workflows.Workflows.test_invalid_model_json_fails_closed) ... ok
+test_live_jira_payload_contract (test_workflows.Workflows.test_live_jira_payload_contract) ... ok
+test_live_model_output_validation (test_workflows.Workflows.test_live_model_output_validation) ... ok
+test_live_shopify_draft_contract (test_workflows.Workflows.test_live_shopify_draft_contract) ... ok
+test_mcp_shared_search_excludes_obsolete_docs (test_workflows.Workflows.test_mcp_shared_search_excludes_obsolete_docs) ... ok
+test_missing_fields_block_review (test_workflows.Workflows.test_missing_fields_block_review) ... ok
+test_no_send_without_approval (test_workflows.Workflows.test_no_send_without_approval) ... ok
+test_outage_overrides_obsolete_runbook (test_workflows.Workflows.test_outage_overrides_obsolete_runbook) ... ok
+test_remote_image_urls_not_fetched (test_workflows.Workflows.test_remote_image_urls_not_fetched) ... ok
+test_retrieval_excludes_other_customer (test_workflows.Workflows.test_retrieval_excludes_other_customer) ... ok
+test_review_resets_prior_approval (test_workflows.Workflows.test_review_resets_prior_approval) ... ok
+test_send_twice_only_calls_connector_once (test_workflows.Workflows.test_send_twice_only_calls_connector_once) ... ok
+test_shelf_conflict_blocks_approval (test_workflows.Workflows.test_shelf_conflict_blocks_approval) ... ok
+test_shopify_image_staging_keeps_token_private (test_workflows.Workflows.test_shopify_image_staging_keeps_token_private) ... ok
+test_shopify_refuses_active_product (test_workflows.Workflows.test_shopify_refuses_active_product) ... ok
+test_shopify_updates_only_matching_draft (test_workflows.Workflows.test_shopify_updates_only_matching_draft) ... ok
+test_support_edit_resets_approval (test_workflows.Workflows.test_support_edit_resets_approval) ... ok
+test_tenant_cannot_approve_other_proposal (test_workflows.Workflows.test_tenant_cannot_approve_other_proposal) ... ok
+test_tenant_cannot_read_other_proposal (test_workflows.Workflows.test_tenant_cannot_read_other_proposal) ... ok
+test_timeout_blocks_retry_and_allows_reconcile (test_workflows.Workflows.test_timeout_blocks_retry_and_allows_reconcile) ... ok
+test_unicode_invalid_token_denied (test_workflows.Workflows.test_unicode_invalid_token_denied) ... ok
+test_unknown_issue_escalates (test_workflows.Workflows.test_unknown_issue_escalates) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 2.101s
+
+OK
